@@ -1,21 +1,32 @@
 # Zeekr / NIO / XPeng
 
-Integración de Zeekr / NIO / XPeng para Gladys Assistant.
+Coches Zeekr, NIO y XPeng: batería, autonomía, carga, cierre y climatización en Gladys.
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Zeekr / NIO / XPeng** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+En Gladys, abra **Integraciones** y la tienda de integraciones externas. Busque **Zeekr / NIO / XPeng**, pulse **Instalar** y espere a que arranque el contenedor.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abra la pestaña **Configuración** e indique:
+
+- **Marca**: Zeekr, NIO o XPeng.
+- **URL de la pasarela**: la dirección HTTPS de la pasarela a la nube de vehículos. Los fabricantes no publican una API pública; la integración habla un pequeño contrato REST (`POST /login`, `GET /vehicles`, `GET /vehicles/{id}/status`, `POST /vehicles/{id}/commands/{lock|unlock|climate_on|climate_off}`) que la pasarela debe ofrecer.
+- **Cuenta** y **Contraseña** de la app del fabricante. La contraseña se queda en Gladys y nunca se registra.
+- **Umbral de batería baja** e **Intervalo de actualización** (mínimo un minuto).
+
+**Probar la conexión** comprueba la cuenta. La integración funciona solo a través de la nube.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+Cada vehículo se convierte en un dispositivo: nivel de batería, autonomía estimada, cuentakilómetros, carga, enchufado, puerta abierta y dos órdenes: **Cerrado** y **Climatización**.
+
+## Escenas y paneles
+
+- Disparadores: **Batería baja** (variable `battery_level`) y **Carga modificada** (variables `state`, `battery_level`).
+- Acciones de escena: **Actualizar un vehículo**, **Cerrar o abrir un vehículo**, **Controlar la climatización**.
+- Widget **Vehículos**: batería y autonomía en directo, estado de carga y cierre, botón de actualizar.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-zeekr-nio-xpeng/issues).
+¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra una issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-zeekr-nio-xpeng/issues).
