@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Zeekr / NIO / XPeng integration, created from the Gladys JavaScript template.
+- One device per vehicle (battery level, range, odometer, charging, plugged in, door open) with lock and climate commands, over a cloud gateway.
+- Scene triggers `low_battery` and `charging_changed`, scene actions `refresh_vehicle`, `lock_vehicle` and `set_climate`, and the `fleet_status` dashboard widget.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: already at the latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather driver, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-zeekr-nio-xpeng/commits/main

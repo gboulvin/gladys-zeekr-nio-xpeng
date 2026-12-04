@@ -3,79 +3,166 @@
   "type": "device",
   "name": "Zeekr / NIO / XPeng",
   "description": {
-    "en": "Constructeurs chinois arrivant en Europe",
-    "fr": "Intégration Zeekr / NIO / XPeng pour Gladys Assistant.",
-    "de": "Zeekr / NIO / XPeng-Integration für Gladys Assistant.",
-    "es": "Integración de Zeekr / NIO / XPeng para Gladys Assistant."
+    "en": "Zeekr, NIO and XPeng cars: battery, range, charging, lock and climate",
+    "fr": "Voitures Zeekr, NIO et XPeng : batterie, autonomie, recharge, verrouillage, clim",
+    "de": "Zeekr-, NIO- und XPeng-Autos: Akku, Reichweite, Laden, Verriegelung, Klima",
+    "es": "Coches Zeekr, NIO y XPeng: batería, autonomía, carga, cierre y climatización"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-zeekr-nio-xpeng:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-zeekr-nio-xpeng/main/cover.png",
   "categories": ["vehicles"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
+      "description": {
+        "en": "Pick your brand, then enter the account of the maker's app and the URL of the gateway that exposes it. The password stays in Gladys.",
+        "fr": "Choisissez votre marque, puis saisissez le compte de l'application du constructeur et l'URL de la passerelle qui l'expose. Le mot de passe reste dans Gladys.",
+        "de": "Wählen Sie Ihre Marke, dann das Konto der Hersteller-App und die URL des Gateways, das es bereitstellt. Das Passwort bleibt in Gladys.",
+        "es": "Elija su marca e indique la cuenta de la app del fabricante y la URL de la pasarela que la expone. La contraseña se queda en Gladys."
+      }
+    },
+    {
+      "key": "brand",
+      "type": "select",
+      "label": {
+        "en": "Brand",
+        "fr": "Marque",
+        "de": "Marke",
+        "es": "Marca"
+      },
+      "required": true,
+      "default": "zeekr",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "zeekr",
+          "label": {
+            "en": "Zeekr",
+            "fr": "Zeekr",
+            "de": "Zeekr",
+            "es": "Zeekr"
+          }
+        },
+        {
+          "value": "nio",
+          "label": {
+            "en": "NIO",
+            "fr": "NIO",
+            "de": "NIO",
+            "es": "NIO"
+          }
+        },
+        {
+          "value": "xpeng",
+          "label": {
+            "en": "XPeng",
+            "fr": "XPeng",
+            "de": "XPeng",
+            "es": "XPeng"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "Gateway URL",
+        "fr": "URL de la passerelle",
+        "de": "Gateway-URL",
+        "es": "URL de la pasarela"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "HTTPS address of the vehicle cloud gateway (see the documentation).",
+        "fr": "Adresse HTTPS de la passerelle vers le cloud des véhicules (voir la documentation).",
+        "de": "HTTPS-Adresse des Gateways zur Fahrzeug-Cloud (siehe Dokumentation).",
+        "es": "Dirección HTTPS de la pasarela a la nube de vehículos (vea la documentación)."
+      },
+      "placeholder": {
+        "en": "e.g. https://cars.example.com/api",
+        "fr": "ex. https://cars.example.com/api",
+        "de": "z. B. https://cars.example.com/api",
+        "es": "p. ej. https://cars.example.com/api"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Account",
+        "fr": "Compte",
+        "de": "Konto",
+        "es": "Cuenta"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "E-mail or phone number of the maker's app account.",
+        "fr": "E-mail ou téléphone du compte de l'application du constructeur.",
+        "de": "E-Mail oder Telefonnummer des Hersteller-App-Kontos.",
+        "es": "Correo o teléfono de la cuenta de la app del fabricante."
+      },
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@example.com",
+        "de": "z. B. ich@example.com",
+        "es": "p. ej. yo@example.com"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "low_battery_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwachen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The low_battery trigger fires when the level falls to this value.",
+        "fr": "Le déclencheur low_battery part quand le niveau descend à cette valeur.",
+        "de": "Der Auslöser low_battery feuert, wenn der Stand diesen Wert erreicht.",
+        "es": "El disparador low_battery salta cuando el nivel baja a este valor."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 20,
+      "min": 1,
+      "max": 99
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often vehicles are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des véhicules, en secondes (une minute minimum).",
+        "de": "Wie oft die Fahrzeuge gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los vehículos, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +172,325 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "low_battery",
+      "label": {
+        "en": "Low battery",
+        "fr": "Batterie faible",
+        "de": "Akku schwach",
+        "es": "Batería baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A vehicle battery fell to the low threshold.",
+        "fr": "La batterie d'un véhicule est tombée au seuil bas.",
+        "de": "Der Akku eines Fahrzeugs hat die Schwelle erreicht.",
+        "es": "La batería de un vehículo bajó al umbral."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "charging_changed",
+      "label": {
+        "en": "Charging changed",
+        "fr": "Recharge modifiée",
+        "de": "Ladestatus geändert",
+        "es": "Carga modificada"
+      },
+      "description": {
+        "en": "A vehicle started or stopped charging.",
+        "fr": "Un véhicule a commencé ou arrêté de charger.",
+        "de": "Ein Fahrzeug hat das Laden begonnen oder beendet.",
+        "es": "Un vehículo empezó o dejó de cargar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "started",
+              "label": {
+                "en": "Started",
+                "fr": "Démarrée",
+                "de": "Gestartet",
+                "es": "Iniciada"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Beendet",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_vehicle",
+      "label": {
+        "en": "Refresh a vehicle",
+        "fr": "Actualiser un véhicule",
+        "de": "Fahrzeug aktualisieren",
+        "es": "Actualizar un vehículo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the vehicle now and return its battery level.",
+        "fr": "Lit le véhicule maintenant et renvoie son niveau de batterie.",
+        "de": "Liest das Fahrzeug jetzt und liefert den Akkustand.",
+        "es": "Lee el vehículo ahora y devuelve su nivel de batería."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "charging",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Charging",
+            "fr": "En charge",
+            "de": "Lädt",
+            "es": "Cargando"
+          }
+        },
+        {
+          "key": "locked",
+          "type": "boolean",
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillé",
+            "de": "Verriegelt",
+            "es": "Cerrado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_vehicle",
+      "label": {
+        "en": "Lock or unlock a vehicle",
+        "fr": "Verrouiller ou déverrouiller un véhicule",
+        "de": "Fahrzeug ver- oder entriegeln",
+        "es": "Cerrar o abrir un vehículo"
+      },
+      "description": {
+        "en": "Send the lock or unlock command to the vehicle.",
+        "fr": "Envoie au véhicule la commande de verrouillage ou de déverrouillage.",
+        "de": "Sendet den Befehl zum Ver- oder Entriegeln.",
+        "es": "Envía al vehículo la orden de cierre o apertura."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        },
+        {
+          "key": "lock",
+          "type": "boolean",
+          "label": {
+            "en": "Lock",
+            "fr": "Verrouiller",
+            "de": "Verriegeln",
+            "es": "Cerrar"
+          },
+          "default": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "locked",
+          "type": "boolean",
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillé",
+            "de": "Verriegelt",
+            "es": "Cerrado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_climate",
+      "label": {
+        "en": "Switch the climate",
+        "fr": "Piloter la climatisation",
+        "de": "Klima schalten",
+        "es": "Controlar la climatización"
+      },
+      "description": {
+        "en": "Turn the vehicle climate on or off.",
+        "fr": "Allume ou éteint la climatisation du véhicule.",
+        "de": "Schaltet die Klimaanlage des Fahrzeugs ein oder aus.",
+        "es": "Enciende o apaga la climatización del vehículo."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        },
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": {
+            "en": "On",
+            "fr": "Allumée",
+            "de": "Ein",
+            "es": "Encendida"
+          },
+          "default": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "climate_on",
+          "type": "boolean",
+          "label": {
+            "en": "Climate on",
+            "fr": "Clim allumée",
+            "de": "Klima ein",
+            "es": "Clima encendido"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "fleet_status",
+      "label": {
+        "en": "Vehicles",
+        "fr": "Véhicules",
+        "de": "Fahrzeuge",
+        "es": "Vehículos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery, range, charging and locks of your vehicles.",
+        "fr": "Batterie, autonomie, recharge et verrouillage de vos véhicules.",
+        "de": "Akku, Reichweite, Laden und Verriegelung Ihrer Fahrzeuge.",
+        "es": "Batería, autonomía, carga y cierre de sus vehículos."
+      },
+      "icon": "battery-charging",
+      "action_timeout_seconds": 30
     }
   ]
 }
